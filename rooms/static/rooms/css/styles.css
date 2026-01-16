@@ -1,0 +1,493 @@
+/* ===== FONTS & BASE ===== */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap");
+
+:root {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --white: #ffffff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body {
+  font-family: var(--font-body);
+  margin: 0;
+  background: radial-gradient(circle at top left, #f0f7ff, #ffffff, #fff1f2);
+  color: #1e293b;
+  min-height: 100vh;
+}
+
+/* ===== INDEX PAGE ===== */
+.mood-selector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.mood-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+.mood-subtitle {
+  color: #64748b;
+  margin-bottom: 40px;
+}
+
+.mood-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto 40px;
+}
+
+/* ===== MOOD CARD ===== */
+.mood-card {
+  background: var(--white);
+  width: 180px;
+  min-height: 200px;
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.mood-card:hover {
+  background: var(--room-gradient) !important;
+  transform: scale(1.05);
+  border-color: hsla(199, 89%, 48%, 0.3);
+  box-shadow: 0 0.5rem 1.875rem hsla(199, 89%, 48%, 0.2);
+}
+
+/* ===== Emoji animation ===== */
+.mood-card-emoji {
+  font-size: 3rem;
+  margin-bottom: 12px;
+  transition: transform 0.3s ease;
+}
+
+.mood-card:hover .mood-card-emoji {
+  transform: scale(1.4);
+}
+
+/* ===== Mood name ===== */
+.mood-card-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #1e293b;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.mood-card:hover .mood-card-name {
+  color: var(--text-color, #fff);
+}
+
+/* ===== Aphorism ===== */
+.mood-card-description {
+  position: absolute;
+  bottom: 15px;
+  left: 10px;
+  right: 10px;
+  font-size: 0.85rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.95);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+  max-height: 100px;
+  overflow: hidden;
+}
+
+.mood-card:hover .mood-card-description {
+  opacity: 1;
+  transform: translateY(0);
+  color: var(--text-color);
+  pointer-events: auto;
+  display: block;
+}
+
+/* ===== CUSTOM INPUT ===== */
+.custom-mood-input {
+  border: none;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 14px 30px;
+  border-radius: 30px;
+  width: 320px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  outline: none;
+  transition: 0.3s;
+}
+
+.custom-mood-input:focus {
+  background: var(--white);
+  width: 350px;
+}
+
+/* ===== ROOM PAGE  ===== */
+.mood-room {
+  background: var(--room-gradient);
+  min-height: 100vh;
+  padding: 40px 20px;
+  transition: background 0.8s ease;
+}
+
+.room-content {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.flash-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+.flash-card-container {
+  perspective: 1000px;
+  height: 200px;
+  cursor: pointer;
+}
+
+.flash-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flash-card.flipped {
+  transform: rotateY(180deg);
+}
+
+.flash-card-front,
+.flash-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  box-shadow: var(--shadow);
+  background: var(--white);
+}
+
+.flash-card-back {
+  transform: rotateY(180deg);
+}
+
+/* ===== TRACKS SECTION ===== */
+.track-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.track-item {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border: none;
+  padding: 18px 25px;
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.track-item:hover {
+  background: var(--white);
+  transform: translateX(8px);
+}
+
+.player-info {
+  margin-top: 15px;
+  padding-top: 10px;
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.player-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.player-close {
+  margin-bottom: 5px;
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.player-close:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== FLOATING ORBS BACKGROUND ===== */
+.floating-orbs {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  filter: blur(80px);
+  border-radius: 50%;
+  opacity: 0.5;
+  animation: float 20s infinite alternate;
+}
+
+.orb-1 {
+  width: 400px;
+  height: 400px;
+  background: #3b82f6;
+  top: -100px;
+  left: -100px;
+}
+.orb-2 {
+  width: 300px;
+  height: 300px;
+  background: #ec4899;
+  bottom: -50px;
+  right: -50px;
+  animation-delay: -5s;
+}
+.orb-3 {
+  width: 250px;
+  height: 250px;
+  background: #8b5cf6;
+  top: 40%;
+  left: 60%;
+  animation-delay: -10s;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(100px, 50px);
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .room-content {
+    grid-template-columns: 1fr;
+  }
+  .flash-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== ROOM HEADER STYLE ===== */
+.room-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto 40px;
+  box-sizing: border-box;
+}
+
+.back-button,
+.reshuffle-button {
+  background: var(--white) !important;
+  color: #1e293b !important;
+  text-decoration: none;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.back-button:hover,
+.reshuffle-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.room-title-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.room-emoji {
+  font-size: 2.5rem;
+}
+
+.room-name {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+@media (max-width: 1000px) {
+  .room-header {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .room-title-group {
+    position: static;
+    transform: none;
+    order: -1;
+  }
+}
+
+/* ===== JOURNAL PAGE ===== */
+.journal-page {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: radial-gradient(circle at top, #f8fafc, #ffffff);
+}
+
+.journal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 900px;
+  margin: 0 auto 30px;
+}
+
+.journal-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+}
+
+.journal-subtitle {
+  text-align: center;
+  color: #64748b;
+  margin-bottom: 30px;
+}
+
+.journal-grid {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  gap: 20px;
+}
+
+.journal-card {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.journal-empty {
+  text-align: center;
+  padding: 40px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.journal-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 10px;
+}
+
+.journal-date {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.journal-quote {
+  font-style: italic;
+  color: #334155;
+  line-height: 1.5;
+}
+
+/* ===== Favorite quote ===== */
+.favorite-quote {
+  background: none;
+  border: none;
+  outline: none;
+  padding: 0;
+  font-size: 22px;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.favorite-quote:hover {
+  transform: scale(1.2);
+  opacity: 1;
+}
+
+.favorite-quote.saved {
+  opacity: 1;
+  color: gold;
+}

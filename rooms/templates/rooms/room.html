@@ -1,0 +1,123 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ mood.name }} Room</title>
+  <link href="{% static 'rooms/css/styles.css' %}" rel="stylesheet">
+</head>
+<body>
+  <div class="mood-room" style="
+      --room-gradient: {{ mood.gradient }};
+      --room-primary: {{ mood.primary_color }};
+      --room-secondary: {{ mood.secondary_color }};
+      --room-accent: {{ mood.accent_color }};
+      --room-text: {{ mood.text_color }};
+  ">
+
+    <div class="room-background"></div>
+    <div class="room-particles"></div>
+
+    <header class="room-header">
+      <a href="{% url 'index' %}" class="back-button">← Leave Room</a>
+      <div class="room-title-group">
+        <span class="room-emoji">{{ mood.emoji }}</span>
+        <h1 class="room-name">{{ mood.name }} Room</h1>
+      </div>
+
+      <div style="display:flex; gap:10px;">
+  <a href="{% url 'journal' %}" class="reshuffle-button">
+    Daily Journal 📓
+  </a>
+
+
+      <button onclick="reshuffleRoom()" class="reshuffle-button">🔄 Shuffle</button>
+      </div>
+    </header>
+
+    <main class="room-content">
+      <section class="quotes-section" id="quotes-section">
+        <h2 class="section-title">✨ Inspiration Cards</h2>
+        <p class="section-hint">Click a card to reveal wisdom</p>
+        <div class="flash-cards-grid">
+          {% for quote in quotes %}
+            <div class="flash-card-container">
+              <div class="flash-card">
+                <div class="flash-card-front">
+                  💭
+                  <p class="flash-card-hint">Click to reveal</p>
+                </div>
+                <div class="flash-card-back">
+                  <p class="flash-card-quote">"{{ quote.text }}"</p>
+                  {% if quote.author %}
+                  <p class="flash-card-author">— {{ quote.author }}</p>
+                  {% endif %}
+
+                   <button
+  class="favorite-quote"
+  data-quote="{{ quote.text|escape }}"
+  data-mood="{{ mood.id }}"
+  data-url="{% url 'save_quote' %}"
+  data-csrf="{{ csrf_token }}"
+>
+  ⭐
+</button>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+      
+
+      <section class="tracks-section" id="tracks-section">
+        <h2 class="track-list-title">🎵 Curated Tracks</h2>
+<div class="track-items">
+  {% for track in tracks %}
+    <button class="track-item" data-id="{{ track.id }}" data-file="{% static track.file %}">
+      <div class="track-number">{{ forloop.counter|stringformat:"02d" }}</div>
+      <div class="track-info">
+        <span class="track-title">{{ track.title }}</span>
+        <span class="track-artist">{{ track.artist }}</span>
+      </div>
+    </button>
+  {% endfor %}
+</div>
+
+        <!-- Audio Player -->
+<div class="player-container" id="player-container" style="display:none;">
+  <div class="player-header">
+    <div class="player-info">
+      <span class="player-title"></span>
+      <span class="player-artist"></span>
+    </div>
+    <button class="player-close" onclick="closePlayer()">✕</button>
+  </div>
+  <audio id="player-audio" controls preload="metadata"></audio>
+
+  <form method="post" action="{% url 'save_entry' %}">
+  {% csrf_token %}
+  <input type="hidden" name="mood_id" value="{{ mood.id }}">
+  <input type="hidden" name="track_id" id="save-track-id">
+  <button class="save-btn">Save moment ⭐</button>
+</form>
+</div>
+      </section>
+
+
+
+    </main>
+
+    <footer class="room-footer">
+      <p>Find your vibe. Feel your mood.</p>
+    </footer>
+  </div>
+
+  <script src="{% static 'rooms/js/utils.js' %}"></script>
+  <script src="{% static 'rooms/js/flashCard.js' %}"></script>
+  <script src="{% static 'rooms/js/moodRoom.js' %}"></script>
+  <script src="{% static 'rooms/js/favoriteQuote.js' %}"></script>
+
+</body>
+</html>

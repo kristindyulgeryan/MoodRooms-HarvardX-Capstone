@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoodRooms</title>
+  <link href="{% static 'rooms/css/styles.css' %}" rel="stylesheet">
+</head>
+<body>
+  <div class="mood-selector index-page">
+    <header class="mood-selector-header">
+      <h1 class="mood-title">Choose Your Mood</h1>
+      <p class="mood-subtitle">Find the vibes that fit you</p>
+    </header>
+
+    <div style="margin-bottom: 30px;">
+  <a href="{% url 'journal' %}" class="reshuffle-button">
+    My Journal 📓
+  </a>
+</div>
+
+
+    <div class="mood-grid">
+      {% for mood in moods %}
+     <div class="mood-card" 
+     onclick="location.href='{% url 'room' mood.id %}'" 
+     style="--room-gradient: {{ mood.gradient }}; --text-color: {{ mood.text_color }};">
+     
+    <div class="mood-card-emoji">{{ mood.emoji }}</div>
+    <div class="mood-card-name">{{ mood.name }}</div>
+    <div class="mood-card-description">{{ mood.description }}</div>
+</div>
+      {% endfor %}
+    </div>
+
+    <form class="custom-mood-form" method="get" action="{% url 'custom_mood' %}">
+      {% if error %}
+    <p class="search-error">{{ error }}</p>
+      {% endif %}
+      <input type="text" name="mood" placeholder="Enter custom mood or track" class="custom-mood-input" oninput="document.querySelector('.search-error')?.remove()">
+    </form>
+
+    <div class="floating-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+  </div>
+
+  <script src="{% static 'rooms/js/utils.js' %}"></script>
+</body>
+</html>
