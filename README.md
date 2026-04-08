@@ -1,5 +1,12 @@
 # MoodRooms: A Daily Multimedia Sanctuary
 
+## 🌐 Live Demo
+
+You can explore the live application here:  
+🚀 **[MoodRooms - Multimedia Wellness Sanctuary](https://mood-room.onrender.com/)**
+
+> **Note:** The project is hosted on a free instance on **Render**. If the link takes a few seconds to load, the server is simply "waking up" from sleep mode.
+
 ## Distinctiveness and Complexity
 
 ### Distinctiveness
